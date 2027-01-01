@@ -9,5 +9,8 @@
   "devDependencies": {
     "axe-core": "4.10.3",
     "jsdom": "26.1.0"
+  },
+  "overrides": {
+    "parse5": "8.1.1"
   }
 }

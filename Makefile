@@ -36,9 +36,13 @@ test:
 # --skip-editable excludes only this repo's own (unpublished) package from the
 # PyPI-advisory lookup; -S/--strict is intentionally omitted because it treats
 # that expected skip itself as a collection failure.
+# GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (2027-01-01): Pillow <= 13.0.0 ImageMath
+# overflow has no patched release on PyPI yet (13.0.0 is latest), and this package
+# never invokes ImageMath (pillow is transitive via pdfplumber; see vex.cdx.json
+# and the time-boxed expiry in osv-scanner.toml).
 security:
-	.venv/bin/python -m pip_audit --skip-editable --progress-spinner=off
-	osv-scanner --lockfile uv.lock
+	.venv/bin/python -m pip_audit --skip-editable --progress-spinner=off --ignore-vuln GHSA-rr9w-vmjp-9cg9
+	osv-scanner --config osv-scanner.toml --lockfile uv.lock
 
 # Source-hygiene gate (CQ-34/CQ-35): no debt markers, no uncoded or
 # unexplained suppressions. tools/hygiene.py documents each rule.
